@@ -1,0 +1,303 @@
+:root {
+  --accent: #0055a5; /* à remplacer par la charte ICI */
+  --bg: #f8f8f8;
+  --text: #111727;
+}
+@font-face {
+    font-family: 'BrownFtv-Bold';
+    src: local('BrownFtv'), local('BrownFtv'),
+        url('/font/BrownFtv-Bold.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+ /* background: var(--bg); */
+  background-image: url("img/commun/fond_flou1.png");
+  color: var(--text);
+  font-family: 'BrownFtv-Bold',  sans-serif;
+  height: 100%; 
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;  
+  user-select: none;
+  touch-action: manipulation;
+  font-size: 2vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* très important sur iOS */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+/*  height: 100vh; */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#logo_ici{
+  position: absolute;
+  top: 85vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  
+} 
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none; 
+}
+
+h1, h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h3 {
+  position: absolute;   /* le bouton se place par rapport au body (ou au parent positionné) */
+  top: 90vh;            /* distance depuis le haut de l’écran */
+  color: black;
+  font-size: 1.3vh;
+  margin: 1.6vh;
+}
+
+#welcome{
+  position: center;
+  top: 0px;
+  font-size: 4vh;
+  color: white;
+}
+
+#home_text{
+  position: center;
+  top: 1vh;
+  font-size: 2.4vh;
+  margin-bottom: 10vh;
+}
+
+.podcast-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+  
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 24px;
+  font-size: 20px;
+  cursor: pointer;
+  font-family: 'BrownFtv-Bold',  sans-serif;
+}
+
+#btn_podcastchoice_top{
+  background: #001ED2;
+  border-radius: 50px;
+  padding: 1.6vh 7.8vh;
+  font-size: 3.3vh;
+  cursor: pointer;
+  margin-top: 10%;
+}
+#btn_podcastchoice{
+  background: #001ED2;
+  border-radius: 50px;
+  padding: 1.6vh 7.8vh;
+  font-size: 3.3vh;
+  cursor: pointer;
+  margin-top: 4%;
+}
+/*  button:active {background: #0064F5;}  */
+
+#podcastTitle{
+  color: black;
+  top: 10vh;
+  font-size: 3.1vh;
+  margin-top: 13vh;
+  margin-left: 2vh;
+  margin-right: 2vh;
+  text-align: left;
+}
+
+#skipBack, #skipFwd {
+ /* ajouter le style des boutons précis sur chaque bouton*/
+  background: var(--accent);
+}
+#skipBack:active, #skipFwd:active {
+background: #0064F5;
+}
+
+.progress-container {
+  position: relative;
+  width: 80%;
+  height: 8px;
+  background: #ccc;
+  border-radius: 4px;
+  margin: 15px auto;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress {
+  background: var(--accent);
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+  
+.backBtn {
+  position: absolute;
+  border-radius: 50px;
+  top: 5vh;
+  left: 2vh;
+  padding: 1vh 1vh;
+  font-size: 1.5vh;
+  padding: 1vh 2vh;
+}
+
+#episodes {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  margin-top: 3vh;
+  margin-left: 3vh;
+  
+}
+
+.episodeBtn {
+  background: #eee;
+  color: var(--text);
+  font-size: 1.8vh;
+  text-align: left;
+  padding: 1vh;
+  border-radius: 10px;
+  margin-right: 10vh;
+  
+}
+
+.player-controls {
+  display: flex;              /* garde le flex */
+  flex-direction: row;        /* les boutons sont alignés horizontalement */
+  justify-content: center;    /* centrer les boutons */
+  align-items: center;        /* aligner verticalement */
+  gap: 15px;                  /* espace entre les boutons */
+  margin-top: 20px;
+}
+
+
+.podcast-header {
+  display: flex;
+  align-items: flex-start;  /* aligne le haut de l’image et du texte */
+  gap: 2vh;                 /* espace entre image et texte */
+  max-width: 90%;
+  margin: 2vh auto;
+}
+
+.podcast-img {
+  width: 16vh;         
+  max-width: 50vh;   /* limite max */
+  border-radius: 0.5vh;
+  margin: 0vh;
+  box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.15);
+  text-align: left;
+  left: 0%;
+}
+
+.podcast-desc {
+  font-size: 1.7vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #555; /* gris foncé */
+  text-align: left;
+  max-width: 80%;
+  margin-left: 1.6vh;
+  margin-right: 1.1vh;
+  margin-top: 1.5vh;
+}
+
+
+
+#playpausedemo {
+  display: flex;
+  position: absolute;   /* le bouton se place par rapport au body (ou au parent positionné) */
+  top: 42vh;            /* distance depuis le haut de l’écran */
+  left: 4.5vh;            /* distance depuis la gauche de l’écran */
+  width: 14vh;
+  height: 3vh;
+  font-size: 1vh;
+  color: white; 
+  background: #001ED2; 
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;           /* active le flex */
+  justify-content: center; /* centre horizontalement */
+  align-items: center;     /* centre verticalement */
+  text-align: center;      /* au cas où */
+}
+
+
+
+/* Boutons SVG (avance / recule) */
+.player-controls button img {
+  width: 20px;   /* réduit par rapport aux 28px précédents */
+  height: 20px;
+  filter: invert(100%); /* rend le SVG blanc */
+}
+
+/* Play/Pause central */
+.player-controls button.playPause {
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  color: white;   /* symbole blanc */
+  background: #003b5c; /* fond bleu ICI */
+}
+
+#currentTime {
+  padding-left: 0%;
+  color: rgb(183, 4, 4);
+  top: 10vh;
+  font-size: 1vh;
+  text-align: left;
+}
+/* Orientation : uniquement portrait */
+@media screen and (orientation:landscape) {
+  body::before {
+    content: "Veuillez utiliser la tablette en mode portrait";
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    font-size: 6vh;
+    font-weight: bold;
+    color: var(--accent);
+    z-index: 9999;
+    text-align: center;
+    padding: 20px;
+  }
+}
+
+
+
+
